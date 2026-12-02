@@ -51,8 +51,11 @@ app.post('/api/admin/login', (req, res) => {
     return res.status(401).json({ error: '密码不对' })
   }
   auth.clearFailed(ip)
-  res.setHeader('Set-Cookie', auth.cookieHeader(auth.issueToken()))
-  res.json({ ok: true })
+  const token = auth.issueToken()
+  res.setHeader('Set-Cookie', auth.cookieHeader(token))
+  // 同时把 token 返回给前端：iframe 预览里 SameSite=Lax 的 cookie 可能发不出去，
+  // 前端改用 Authorization 头携带 token，保证后台在任何嵌入环境都能登录。
+  res.json({ ok: true, token })
 })
 
 app.post('/api/admin/logout', (_req, res) => {
