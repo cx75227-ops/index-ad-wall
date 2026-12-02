@@ -3,3 +3,4 @@ data/ads.json
 .env
 *.log
 .DS_Store
+data/admin-secret.txt
