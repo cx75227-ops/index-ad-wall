@@ -12,6 +12,15 @@
   var editingId = null
   var all = []
 
+  // token 存在 localStorage：iframe 预览里 cookie 可能被拦，头字段更稳
+  var TOKEN_KEY = 'aw_admin_token'
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || '' } catch (_) { return '' }
+  }
+  function setToken(t) {
+    try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY) } catch (_) {}
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -29,6 +38,8 @@
   function api(url, opts) {
     opts = opts || {}
     opts.headers = opts.headers || {}
+    var token = getToken()
+    if (token) opts.headers['Authorization'] = 'Bearer ' + token
     if (opts.body && typeof opts.body !== 'string') {
       opts.headers['Content-Type'] = 'application/json'
       opts.body = JSON.stringify(opts.body)
@@ -54,8 +65,9 @@
     api('/api/admin/login', {
       method: 'POST',
       body: { password: document.getElementById('password').value }
-    }).then(function () {
+    }).then(function (data) {
       document.getElementById('password').value = ''
+      if (data && data.token) setToken(data.token)
       enterAdmin()
     }).catch(function (ex) {
       err.textContent = ex.message
@@ -64,9 +76,10 @@
 
   document.getElementById('logoutBtn').addEventListener('click', function () {
     api('/api/admin/logout', { method: 'POST' }).then(function () {
+      setToken('')
       adminView.hidden = true
       loginView.hidden = false
-    }).catch(function () {})
+    }).catch(function () { setToken('') })
   })
 
   function enterAdmin() {
