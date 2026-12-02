@@ -1,0 +1,17 @@
+{
+  "name": "ad-wall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "独立广告卡片墙：前台展示跳转 + 后台上架编辑 + 点击统计",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
