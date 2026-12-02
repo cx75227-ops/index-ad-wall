@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索引 · 后台</title>
+<link rel="stylesheet" href="/admin.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+
+<!-- 登录 -->
+<section class="login-wrap" id="loginView">
+  <div class="login-box">
+    <div class="login-mark">INDEX / BACKOFFICE</div>
+    <h1>后台入口</h1>
+    <p class="login-hint">输入管理密码。默认密码请在服务端环境变量里改掉。</p>
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="管理密码" autocomplete="current-password" required>
+      <button type="submit">进入 →</button>
+    </form>
+    <p class="login-err" id="loginErr"></p>
+    <a href="/" class="back-link">← 回到前台</a>
+  </div>
+</section>
+
+<!-- 主后台 -->
+<section class="admin" id="adminView" hidden>
+  <header class="admin-head">
+    <div>
+      <div class="admin-mark">INDEX / BACKOFFICE</div>
+      <h1>广告条目</h1>
+    </div>
+    <div class="head-actions">
+      <a href="/" target="_blank" class="ghost-btn">查看前台 ↗</a>
+      <button class="ghost-btn" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <button class="primary-btn" id="newBtn">+ 新增条目</button>
+    <div class="toolbar-right">
+      <button class="ghost-btn" id="exportBtn">导出备份</button>
+      <label class="ghost-btn file-btn">导入 JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+    </div>
+  </div>
+
+  <div class="notice" id="notice" hidden></div>
+
+  <div class="list" id="list"></div>
+
+  <!-- 编辑抽屉 -->
+  <div class="drawer-mask" id="drawerMask" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <h2 id="drawerTitle">新增条目</h2>
+      <button class="close-btn" id="closeDrawer" aria-label="关闭">×</button>
+    </div>
+    <form id="editForm" class="edit-form">
+      <label>标题 <span class="req">必填</span>
+        <input name="title" required maxlength="60" placeholder="网站名称">
+      </label>
+      <label>一句话副标题
+        <input name="subtitle" maxlength="80" placeholder="比如：给灵感一个落脚处">
+      </label>
+      <label>链接 <span class="req">必填</span>
+        <input name="url" type="url" required placeholder="https://example.com">
+      </label>
+      <label>描述
+        <textarea name="description" rows="3" maxlength="200" placeholder="用大白话说说这个网站是干什么的"></textarea>
+      </label>
+      <div class="form-row">
+        <label>分类
+          <input name="category" maxlength="20" placeholder="工具 / 阅读 / 灵感…">
+        </label>
+        <label>色标
+          <input name="accent" type="color" value="#b5442f">
+        </label>
+      </div>
+      <label>标签 <span class="hint">用逗号分隔</span>
+        <input name="tags" placeholder="免费, 效率, 设计">
+      </label>
+      <div class="form-row">
+        <label>排序 <span class="hint">数字越小越靠前</span>
+          <input name="order" type="number" value="0">
+        </label>
+        <label class="check-label">
+          <input name="active" type="checkbox" checked>
+          <span>前台上架</span>
+        </label>
+      </div>
+      <div class="drawer-foot">
+        <button type="button" class="ghost-btn" id="cancelEdit">取消</button>
+        <button type="submit" class="primary-btn" id="saveBtn">保存</button>
+      </div>
+    </form>
+  </aside>
+</section>
+
+<script src="/admin.js"></script>
+</body>
+</html>
