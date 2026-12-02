@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索引 · 一些值得点开的网站</title>
+<meta name="description" content="一份人工挑选的网站索引。点开卡片，直接到达。">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="issue">第 01 期 · 持续更新</span>
+      <span class="masthead-mark">INDEX / 索引</span>
+      <a class="admin-link" href="/admin" rel="nofollow">管理入口 →</a>
+    </div>
+    <h1 class="title">一些值得<br><em>点开</em>的网站</h1>
+    <div class="masthead-bottom">
+      <p class="lede">这里没什么大道理，就是一个个具体的网站。<br>每张卡片都能点，点到哪算哪。</p>
+      <div class="meta-block">
+        <span class="meta-label">本期收录</span>
+        <strong id="siteCount">—</strong>
+        <span class="meta-label">个入口</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="分类筛选"></nav>
+
+  <main>
+    <div class="cards" id="cards" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>这个分类还没有收录。换个看看。</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p>手工整理，想到就加。看到坏链欢迎从<strong>管理入口</strong>里改掉。</p>
+    <p class="colophon">SET IN SYSTEM SERIF &amp; MONO · NO TRACKING · 2026</p>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
